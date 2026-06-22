@@ -11,9 +11,10 @@ import seaborn as sns
 file_path = './원본/한국언론진흥재단_뉴스빅데이터_메타데이터_노인_20011231.csv' 
 df = pd.read_csv(file_path, encoding='cp949')
 
-df_clean = df[['일자', '통합 분류1']].dropna()
+df_clean = df[['일자', '통합 분류1']].dropna() # 일자, 통합분류1 둘 중 하나라도 빠져있다면 데이터 행 자체를 제외시키겠다는 의미(결측치 행을 제외시키겠다)
 
 date_category_counts = df_clean.groupby(['일자', '통합 분류1']).size()
+ # 일자, 통합분류1 순으로 통합시킴, groupby는 컬럼 통합 순서가 중요
 
 print("=== [콘솔 확인] 날짜별 카테고리 빈도수 (기본형) ===")
 print(date_category_counts)

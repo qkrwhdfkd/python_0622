@@ -12,7 +12,7 @@ pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_va
 
 daily_total_articles = pivot_df.sum(axis=1) #총 기사 수
 total_articles = daily_total_articles.sum()  
-target_chunks = 30                           
+target_chunks = 12                           
 
 
 visual_threshold = total_articles / target_chunks
@@ -20,7 +20,7 @@ visual_threshold = total_articles / target_chunks
 
 """
 257 일자를 통해
-여전히 압축되지 못한 X축을 가시화를 위해 30개로 
+여전히 압축되지 못한 X축을 가시화를 위해 12개로 
 축약하기 위한 평균이 아닌 모수를 찾아줘
 """
 

@@ -20,7 +20,7 @@ print("데이터 타입:", type(category_counts))
 print("====================================================\n")
 
 
-available_dates = df["일자"].dropna()
+available_dates = df["일자"].dropna() # dropna 는 빈 데이터(결측치)는 제외시키는 함수
 
 first_date = available_dates.min()
 last_date = available_dates.max()

@@ -13,9 +13,11 @@ pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_va
 
 # 1. 날짜별로 모든 카테고리의 기사 수를 합산 (하루 총 기사 건수 시리즈 생성)
 daily_total_articles = pivot_df.sum(axis=1)
+ # axis 가 0 이면 열을 합산, 1이 되면 행을 합산함
 
 # 2. 날짜별 합산 값들의 평균 계산
 average_daily_articles = daily_total_articles.mean()
+ # 평균은 이상치에 큰 영향을 받음, 중앙값은 그래프로 시각화했을 때 그래프 가장 중앙에 위치한 값, 평균보다 데이터 신뢰성이 높음
 
 print("=== [콘솔 확인] 하루 평균 기사 발행량 ===")
 print(f"분석 기간: 총 {len(pivot_df)}일")

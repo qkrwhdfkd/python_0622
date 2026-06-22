@@ -9,14 +9,21 @@ df_clean = df[['일자', '통합 분류1']].dropna()
 
 pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_value=0)
 # 날짜별 통합 분류1의 값이 같은 것들을 모아 수를 세어서 통합 분류1의 값을 컬럼으로 해서 값을 넣어 표를 만들어라
+  # 'a 별 b' 를 만드는 역할을 하는 것이 groubpy(), 어느 칼럼을 행과 열에 올릴지 순서가 중요
 
 # 한글 깨짐 방지 설정 (Windows 기준, Mac은 'AppleGothic')
 plt.rc('font', family='Malgun Gothic')
-plt.rcParams['axes.unicode_minus'] = False
+plt.rcParams['axes.unicode_minus'] = False # 왜 굳이 이 위치?
 
 daily_total_articles = pivot_df.sum(axis=1) #총 기사 수
+
+print(f"시리즈 : {daily_total_articles}")
+
 total_articles = daily_total_articles.sum()  
-target_chunks = 30                           
+
+print(f"총합계 : {total_articles}")
+
+target_chunks = 12                           
 
 
 visual_threshold = total_articles / target_chunks
@@ -51,7 +58,7 @@ if current_group_start is not None:
 pivot_df['결합_일자'] = pivot_df.index.map(date_mapping)
 compressed_df = pivot_df.groupby('결합_일자').sum()
 
-print(pivot_df)
+print(compressed_df)
 
 # ====================================================
 # 2. 전체 기간 기준 상위 3개 카테고리만 추출 및 비율 변환

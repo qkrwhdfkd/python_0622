@@ -1,7 +1,7 @@
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt # 데이터 가공
 from itertools import cycle
-import pandas as pd
-import seaborn as sns
+import pandas as pd # 원본 데이터를 표(프레임) 으로 정리
+import seaborn as sns # 데이터 가공 심화 작업
 
 file_path = './원본/한국언론진흥재단_뉴스빅데이터_메타데이터_노인_20011231.csv' 
 df = pd.read_csv(file_path, encoding='cp949')
